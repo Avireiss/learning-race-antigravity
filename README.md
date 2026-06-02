@@ -78,3 +78,4 @@ Follow these steps to experience the full interactive product flow:
 - [ ] **Step 11:** Verify the teacher's live dashboard (`/teacher/dashboard/<id>`) receives real-time progress updates via SSE.
 - [ ] **Step 12:** Click **"Finish Race"** from the teacher's dashboard.
 - [ ] **Step 13:** Confirm both screens transition to their respective **Results / Leaderboard** screens, displaying correct participant standings.
+"# math_race_project" 
