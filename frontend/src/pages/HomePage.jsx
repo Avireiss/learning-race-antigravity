@@ -44,6 +44,7 @@ const HomePage = () => {
   const videoRef = useRef(null);
   const coverRef = useRef(null);
   const [needsUnmute, setNeedsUnmute] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -53,7 +54,14 @@ const HomePage = () => {
     const FADE_BEFORE_END = 0.5;
     let fading = false;
 
+    const onPlaying = () => {
+      setVideoReady(true);
+    };
+
     const onTimeUpdate = () => {
+      if (video.currentTime > 0) {
+        setVideoReady(true);
+      }
       if (!video.duration) return;
       const remaining = video.duration - video.currentTime;
       if (remaining <= FADE_BEFORE_END && !fading) {
@@ -69,6 +77,7 @@ const HomePage = () => {
       }
     };
 
+    video.addEventListener('playing', onPlaying);
     video.addEventListener('timeupdate', onTimeUpdate);
     video.addEventListener('seeked', onSeeked);
 
@@ -77,15 +86,20 @@ const HomePage = () => {
       video.volume = 1;
       try {
         await video.play();
+        setVideoReady(true);
       } catch {
         video.muted = true;
         setNeedsUnmute(true);
-        try { await video.play(); } catch { /* poster shows */ }
+        try {
+          await video.play();
+          setVideoReady(true);
+        } catch { /* poster shows */ }
       }
     };
     tryPlayWithSound();
 
     return () => {
+      video.removeEventListener('playing', onPlaying);
       video.removeEventListener('timeupdate', onTimeUpdate);
       video.removeEventListener('seeked', onSeeked);
     };
@@ -108,12 +122,13 @@ const HomePage = () => {
   const isTeacherLoggedIn = !!Cookies.get(COOKIE_TEACHER_TOKEN);
 
   return (
-    <div className="rg-stage is-video" dir="rtl">
+    <div className={`rg-stage is-video ${videoReady ? 'video-ready' : 'video-loading'}`} dir="rtl">
       <video
         ref={videoRef}
         className="rg-home-video"
         src={introVideo}
         autoPlay
+        muted
         loop
         playsInline
         preload="auto"

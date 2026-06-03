@@ -6241,6 +6241,36 @@ body {
 .rg-stage.is-video {
   position: relative;
   min-height: 100dvh;
+  background: #050710;
+}
+
+.rg-stage.is-video .rg-home-video,
+.rg-stage.is-video .rg-hud,
+.rg-stage.is-video .rg-home-main,
+.rg-stage.is-video .rg-home-footer,
+.rg-stage.is-video .rg-audio-toggle {
+  transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.rg-stage.is-video.video-loading .rg-home-video {
+  opacity: 0;
+}
+.rg-stage.is-video.video-loading .rg-hud,
+.rg-stage.is-video.video-loading .rg-home-main,
+.rg-stage.is-video.video-loading .rg-home-footer,
+.rg-stage.is-video.video-loading .rg-audio-toggle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rg-stage.is-video.video-ready .rg-home-video {
+  opacity: 1;
+}
+.rg-stage.is-video.video-ready .rg-hud,
+.rg-stage.is-video.video-ready .rg-home-main,
+.rg-stage.is-video.video-ready .rg-home-footer,
+.rg-stage.is-video.video-ready .rg-audio-toggle {
+  opacity: 1;
 }
 .rg-stage.is-video::before {
   /* slightly stronger color wash so neon text reads over bright video frames */
